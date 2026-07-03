@@ -58,5 +58,56 @@ Kunjungi link untuk lihat kode di bawah ini dengan nama file pyamp.py:
 https://github.com/rielinux/Pyamp/blob/733bf30b3cbf60dfadc2cb89cdb7e78f467509ec/pyamp.py
 ```
 
+# ⚙️ Cara Mengintegrasikan Sebagai Default Music Player di Linux
 
+Agar program dapat dipanggil secara otomatis oleh sistem Linux (misalnya saat Anda klik ganda file .mp3), ikuti konfigurasi berikut:
+1. Salin Berkas ke Path Sistem & Atur Akses Eksekusi
+```
+# Salin berkas ke /usr/local/bin dengan nama 'pyamp'
+sudo cp pyamp.py /usr/local/bin/pyamp
+
+# Berikan izin akses eksekusi agar dapat dijalankan secara mandiri
+sudo chmod +x /usr/local/bin/pyamp
+```
+
+2. Daftarkan File Desktop Aplikasi (Shortcut)
+Buat file pintasan baru agar sistem dapat mendeteksi aplikasi dalam menu daftar program:
+```
+sudo nano /usr/share/applications/pyamp.desktop
+```
+Tempelkan isi baris konfigurasi berikut ke dalam editor tersebut:
+```
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Pyamp Winamp Player
+GenericName=Music Player
+Comment=Retro Winamp-like music player
+Exec=pyamp %f
+Icon=multimedia-audio-player
+Terminal=false
+MimeType=audio/mpeg;audio/x-mpeg;audio/x-wav;audio/ogg;audio/x-vorbis;
+Categories=AudioVideo;Player;
+```
+Simpan perubahan dengan menekan Ctrl + O, kemudian keluar dengan Ctrl + X.
+
+3. Asosiasikan Format Audio Sebagai Default Player
+Metode Cepat Menggunakan Terminal:
+```
+xdg-mime default pyamp.desktop audio/mpeg
+xdg-mime default pyamp.desktop audio/x-wav
+xdg-mime default pyamp.desktop audio/ogg
+```
+
+Metode Melalui Antarmuka Grafis (GUI File Manager):
+
+    1. Cari sebuah file musik berformat .mp3 atau .wav menggunakan file manager Anda.
+    2. Klik kanan pada file tersebut dan pilih Properties.
+    3. Pindah ke tab Open With (Buka Dengan).
+    4. Pilih Pyamp Winamp Player dari daftar program yang tersedia.
+    5. Klik opsi Set as Default (Jadikan Default).
+    
+📜 Lisensi
+
+Proyek ini dilisensikan di bawah lisensi MIT. Silakan gunakan, modifikasi, dan distribusikan kembali secara bebas.
 
