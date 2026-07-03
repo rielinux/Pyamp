@@ -53,9 +53,9 @@ pip install PyQt5 pygame
 
 ```
 # 🚀 Kode Sumber Lengkap (pyamp.py)
-Simpan kode di bawah ini dengan nama file pyamp.py:
+Kunjungi link untuk lihat kode di bawah ini dengan nama file pyamp.py:
 ```
-
+https://github.com/rielinux/Pyamp/blob/733bf30b3cbf60dfadc2cb89cdb7e78f467509ec/pyamp.py
 ```
 
 
