@@ -35,3 +35,18 @@ Gunakan perintah ini pada terminal distro berbasis Debian/Ubuntu/Kali Linux agar
 ```bash
 sudo apt update
 sudo apt install python3-pyqt5 python3-pygame
+```
+### Pilihan 2: Menggunakan Virtual Environment (venv)
+Jika Anda lebih memilih mengisolasi instalasi paket Python:
+```
+# Instal paket venv jika belum ada
+sudo apt install python3-venv python3-full
+
+# Buat dan aktifkan lingkungan virtual
+python3 -m venv winamp_env
+source winamp_env/bin/activate
+
+# Instal pustaka via pip
+pip install PyQt5 pygame
+
+```
